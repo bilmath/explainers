@@ -1,0 +1,10 @@
+[["wait",1500],["key","Home"],["key","ArrowRight"],["key","ArrowRight"],["wait",1800],
+["shot","Pareto-Boundary/figures/shots/z-pinC.png",null,6,[255,180,120,90]],
+["shot","Pareto-Boundary/figures/shots/z-datum.png",null,4,[100,190,190,130]],
+["shot","Pareto-Boundary/figures/shots/z-near.png",null,4,[180,270,180,150]],
+["shot","Pareto-Boundary/figures/shots/z-far.png",null,4,[200,70,200,130]],
+["shot","Pareto-Boundary/figures/shots/z-right.png",null,4,[380,200,220,190]],
+["key","End"],["key","ArrowLeft"],["key","ArrowLeft"],["key","ArrowLeft"],["wait",1800],
+["shot","Pareto-Boundary/figures/shots/z-pinD.png",null,8,[245,235,90,75]],
+["key","Home"],["wait",1800],["shot","Pareto-Boundary/figures/shots/a.png",null,1],
+["key","End"],["wait",1800],["shot","Pareto-Boundary/figures/shots/l.png",null,1]]

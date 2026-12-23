@@ -1,0 +1,117 @@
+/* Widget styles. Colours come from the page tokens; every var() has a fallback. */
+
+/* Reserve room before the element upgrades, so nothing below jumps into view. */
+:where(pareto-dominance, pareto-sweep, pareto-weights):not(:defined) { display: block; min-block-size: 36rem; }
+
+.pk-host .pk-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4, 1rem); align-items: start; }
+.pk-host .pk-figure, .pk-host .pk-panel { min-inline-size: 0; }
+.pk-host .pk-panel { display: flex; flex-direction: column; gap: var(--space-3, 0.75rem); }
+.pk-host .pk-panel > * { margin: 0; }
+@container pk (inline-size >= 46rem) {
+  .pk-host .pk-layout { grid-template-columns: minmax(0, 3fr) minmax(17rem, 2fr); }
+}
+
+.pk-host p { margin-block: 0 var(--space-2, 0.5rem); }
+.pk-host .pw-hint { color: var(--text-muted, GrayText); font-size: 0.875rem; }
+.pk-host .pk-readout { padding: var(--space-3, 0.75rem); background: var(--surface-2, transparent); border: 1px solid var(--border, #8886); border-radius: var(--radius, 8px); font-variant-numeric: tabular-nums; }
+.pk-host .pk-readout > :last-child { margin-block-end: 0; }
+.pk-host .pw-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0 var(--space-3, 0.75rem); margin: 0 0 var(--space-2, 0.5rem); }
+.pk-host .pw-facts dt { color: var(--text-muted, GrayText); }
+.pk-host .pw-facts dd { margin: 0; }
+.pk-host .pw-warn { border-inline-start: 4px solid var(--warn, #a15c00); padding-inline-start: var(--space-2, 0.5rem); }
+
+/* Controls */
+.pk-host .pw-group { border: 1px solid var(--border, #8886); border-radius: var(--radius, 8px); padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem) var(--space-2, 0.5rem); margin: 0; min-inline-size: 0; }
+.pk-host .pw-group legend { padding-inline: var(--space-1, 0.25rem); font-weight: 600; font-size: 0.875rem; }
+.pk-host .pw-check { display: flex; align-items: center; gap: var(--space-2, 0.5rem); min-block-size: 2rem; cursor: pointer; }
+.pk-host input:is([type="checkbox"], [type="radio"]) { inline-size: 1.15rem; block-size: 1.15rem; margin: 0; flex: none; accent-color: var(--accent, auto); }
+.pk-host .pw-field { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2, 0.5rem); min-block-size: 2.25rem; }
+.pk-host .pw-row > .pw-field { display: inline-flex; justify-content: start; margin-inline-end: var(--space-3, 0.75rem); }
+.pk-host :is(select, input[type="number"], .pw-button) { font: inherit; color: var(--text, CanvasText); background: var(--surface, Canvas); border: 1px solid var(--text-muted, GrayText); border-radius: var(--radius, 8px); min-block-size: 2.25rem; padding: var(--space-1, 0.25rem) var(--space-2, 0.5rem); }
+.pk-host input[type="number"] { inline-size: 5.5rem; }
+.pk-host .pw-button { padding-inline: var(--space-3, 0.75rem); cursor: pointer; }
+.pk-host .pw-button:hover:not(:disabled) { border-color: var(--accent, Highlight); }
+.pk-host .pw-button:disabled { opacity: 0.45; cursor: default; }
+.pk-host .pw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2, 0.5rem); }
+.pk-host .pw-count { color: var(--text-muted, GrayText); font-variant-numeric: tabular-nums; font-size: 0.875rem; }
+.pk-host :where(button, input, select, summary):focus-visible { outline: 2px solid var(--focus, Highlight); outline-offset: 2px; }
+.pk-host .pk-handle:focus-visible { outline-offset: -8px; }
+
+.pk-host .pw-details summary { cursor: pointer; min-block-size: 2rem; }
+.pk-host .pw-details table { inline-size: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.pk-host .pw-details :is(th, td) { text-align: start; padding: var(--space-1, 0.25rem); border-block-end: 1px solid var(--border, #8886); }
+
+.pk-host .pw-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1, 0.25rem) var(--space-4, 1rem); list-style: none; margin: var(--space-2, 0.5rem) 0 0; padding: 0; font-size: 0.875rem; min-block-size: 1.5rem; }
+.pk-host .pw-legend li { display: flex; align-items: center; gap: var(--space-1, 0.25rem); margin: 0; }
+
+/* Plot marks. Shape carries the meaning; colour only repeats it. */
+.pk-host svg .pw-optimal, .pk-host svg .pw-layer1 { fill: var(--good, #197a46); }
+.pk-host svg .pw-weak { fill: var(--surface, Canvas); stroke: var(--warn, #a15c00); stroke-width: 2.5; }
+.pk-host svg .pw-dominated { stroke: var(--bad, #b3342d); }
+.pk-host svg .pw-layer2 { fill: var(--accent, #3557c7); }
+.pk-host svg .pw-layer3 { fill: var(--warn, #a15c00); }
+.pk-host svg .pw-layer4 { stroke: var(--bad, #b3342d); }
+.pk-host svg .pw-dent { fill: var(--warn, #a15c00); }
+.pk-host svg .pw-special { fill: var(--surface, Canvas); stroke: var(--text, CanvasText); stroke-width: 1.5; }
+.pk-host .pw-halo { fill: none; stroke: var(--text, CanvasText); stroke-width: 1.5; }
+.pk-host .pw-winner { stroke: var(--accent, #3557c7); stroke-width: 3; }
+.pk-host .pk-plot .pw-sub { font-size: 10px; font-weight: 400; }
+
+.pk-host .pw-corner { stroke-width: 1.5; fill-opacity: 0.13; }
+.pk-host .pw-better { fill: var(--good, #197a46); stroke: var(--good, #197a46); }
+.pk-host .pw-worse { fill: var(--bad, #b3342d); stroke: var(--bad, #b3342d); stroke-dasharray: 5 4; fill-opacity: 0.08; }
+.pk-host .pw-area { fill: var(--accent, #3557c7); fill-opacity: 0.14; stroke: none; }
+.pk-host .pw-stair { fill: none; stroke: var(--good, #197a46); stroke-width: 2.5; stroke-linejoin: round; }
+.pk-host .pw-guide { fill: none; stroke: var(--text-muted, GrayText); stroke-width: 1; stroke-dasharray: 2 4; }
+.pk-host .pw-rule { fill: none; stroke: var(--accent, #3557c7); stroke-width: 2.5; stroke-linejoin: round; }
+.pk-host .pw-barred { fill: var(--bad, #b3342d); fill-opacity: 0.1; }
+.pk-host .pw-reach { fill: var(--accent, #3557c7); fill-opacity: 0.1; }
+.pk-host .pw-swept { fill: var(--accent, #3557c7); fill-opacity: 0.07; }
+.pk-host .pw-sweep-line { stroke: var(--accent, #3557c7); stroke-width: 2; }
+.pk-host .pw-best-line { stroke: var(--text-muted, GrayText); stroke-width: 1.5; stroke-dasharray: 6 4; }
+
+/* Sweep: pseudocode and queue */
+.pk-host .pw-code { list-style: none; padding: var(--space-2, 0.5rem) 0; margin: 0; background: var(--surface-2, transparent); border: 1px solid var(--border, #8886); border-radius: var(--radius, 8px); overflow-x: auto; }
+.pk-host .pw-code li { margin: 0; padding: 0.1rem var(--space-3, 0.75rem); border-inline-start: 4px solid transparent; white-space: pre; }
+.pk-host .pw-code code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.8125rem; background: none; padding: 0; color: inherit; overflow-wrap: normal; }
+.pk-host .pw-code li[aria-current] { border-inline-start-color: var(--accent, #3557c7); background: color-mix(in oklab, var(--accent, #3557c7) 18%, transparent); font-weight: 700; }
+.pk-host .pw-queue { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1, 0.25rem); list-style: none; margin: var(--space-2, 0.5rem) 0 0; padding: 0; }
+.pk-host .pw-queue li { display: grid; justify-items: center; min-inline-size: 1.75rem; margin: 0; padding: 0.1rem 0.2rem; border: 1px solid var(--border, #8886); border-radius: 4px; line-height: 1.25; }
+.pk-host .pw-queue .pw-chip-mark { min-block-size: 1.25em; font-size: 0.75rem; }
+.pk-host .pw-queue li[data-state="kept"] { border-color: var(--good, #197a46); border-width: 2px; }
+.pk-host .pw-queue li[data-state="discarded"] { border-style: dashed; color: var(--text-muted, GrayText); }
+.pk-host .pw-queue li[data-current] { outline: 2px solid var(--text, CanvasText); outline-offset: 1px; }
+pareto-sweep .pk-readout { min-block-size: 5.5rem; }
+
+/* Weights: slider and winner strip */
+.pk-host .pw-slider-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2, 0.5rem); }
+.pk-host .pw-slider output { font-variant-numeric: tabular-nums; }
+.pk-host .pw-slider input[type="range"] { inline-size: 100%; margin: 0; min-block-size: 2rem; accent-color: var(--accent, auto); }
+/* 0.5rem inset: half a native thumb, so strip positions line up with slider positions. */
+.pk-host .pw-strip { position: relative; }
+.pk-host .pw-strip ol { position: relative; display: flex; list-style: none; margin: 0 0.5rem var(--space-1, 0.25rem); padding: 0; }
+.pk-host .pw-strip li { box-sizing: border-box; flex: 0 0 auto; min-inline-size: 0; margin: 0; padding-block: 0.15rem; text-align: center; border: 1px solid var(--text-muted, GrayText); background: var(--surface-2, transparent); }
+.pk-host .pw-strip li[aria-current] { background: var(--accent, #3557c7); color: var(--accent-ink, #fff); text-decoration: underline; border-width: 2px; }
+/* Current weight: a tick above and below, leaving the letter readable. */
+.pk-host .pw-strip ol::before, .pk-host .pw-strip ol::after { content: ""; position: absolute; inset-inline-start: calc(var(--w, 0.5) * 100% - 1px); block-size: 6px; border-inline-start: 2px solid var(--text, CanvasText); }
+.pk-host .pw-strip ol::before { inset-block-start: -5px; }
+.pk-host .pw-strip ol::after { inset-block-end: -5px; }
+.pk-host .pw-strip[hidden] { display: none; }
+
+/* Last, so these win over the smaller desktop sizes above. */
+@media (pointer: coarse) {
+  .pk-host :is(select, input[type="number"], .pw-button, .pw-check, .pw-details summary, .pw-slider input[type="range"]) { min-block-size: 44px; }
+}
+
+@media (forced-colors: active) {
+  .pk-host svg :is(.pw-optimal, .pw-layer1, .pw-layer2, .pw-layer3, .pw-dent) { fill: CanvasText; }
+  .pk-host svg :is(.pw-weak, .pw-special) { fill: Canvas; stroke: CanvasText; }
+  .pk-host svg :is(.pw-dominated, .pw-layer4) { stroke: CanvasText; }
+  .pk-host :is(.pw-corner, .pw-area, .pw-barred, .pw-reach, .pw-swept) { fill: none; }
+  .pk-host :is(.pw-corner, .pw-stair, .pw-guide, .pw-best-line, .pw-halo) { stroke: CanvasText; }
+  .pk-host :is(.pw-rule, .pw-sweep-line, .pw-winner) { stroke: Highlight; }
+  .pk-host .pw-area { stroke: GrayText; stroke-dasharray: 2 3; }
+  .pk-host .pw-code li[aria-current] { border-inline-start-color: Highlight; outline: 1px solid Highlight; }
+  .pk-host .pw-strip li[aria-current] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .pk-host .pw-strip ol::before, .pk-host .pw-strip ol::after { border-color: CanvasText; }
+}

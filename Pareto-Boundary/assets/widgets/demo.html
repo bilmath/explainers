@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Widget test page | Pareto frontier</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f7f7f5, #111317);
+      --surface: light-dark(#ffffff, #181b21);
+      --surface-2: light-dark(#f0f1f4, #21252d);
+      --text: light-dark(#17191d, #eceef2);
+      --text-muted: light-dark(#565c68, #a7adba);
+      --border: light-dark(#d4d7de, #3a404b);
+      --accent: light-dark(#3557c7, #8fa8ff);
+      --accent-ink: light-dark(#ffffff, #0d1230);
+      --good: light-dark(#197a46, #5fd394);
+      --bad: light-dark(#b3342d, #ff8f87);
+      --warn: light-dark(#955500, #ffbd5c);
+      --focus: light-dark(#1a4fd6, #9db8ff);
+      --radius: 8px;
+    }
+    body { margin: 0; padding: 0.75rem; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; line-height: 1.5; }
+    main { max-width: 68rem; margin: 0 auto; }
+    main > :not(h1) { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem; margin-block-end: 1rem; }
+  </style>
+  <script type="module" src="demo.js"></script>
+  <script type="module" src="index.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Widget test page</h1>
+    <pareto-dominance></pareto-dominance>
+    <pareto-sweep></pareto-sweep>
+    <pareto-weights></pareto-weights>
+  </main>
+</body>
+</html>

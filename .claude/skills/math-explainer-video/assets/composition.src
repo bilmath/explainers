@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/scene-data.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0d10; }
+      #root { position: relative; width: 1920px; height: 1080px; background: #0b0d10; color: #ece8df; font-family: Inter; }
+      #chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .cap { position: absolute; left: 192px; top: 88px; width: 1536px; text-align: center; }
+      .h { font-size: 66px; font-weight: 700; text-wrap: balance; }
+      .s { font-size: 46px; color: #99a1ab; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1920" data-height="1080">
+      <svg id="chart" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+<!--CAPTIONS-->
+    </div>
+    <script>
+      (function () {
+        const S = window.SCENE;
+        const svg = document.getElementById("chart");
+        const ramp = (t, a, b) => { const x = Math.max(0, Math.min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+        const el = (name, attrs) => {
+          const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+          for (const k in attrs) node.setAttribute(k, attrs[k]);
+          return svg.appendChild(node);
+        };
+        const dots = S.items.map((o) => el("circle", { cx: 400 + o.x * 92, cy: 920 - o.y * 60, r: 15, fill: "#ece8df" }));
+        const fades = S.captions.map((c, k) => ({ ...c, node: document.getElementById("fade" + k) }));
+
+        function render(t) { // everything visible is a function of t
+          fades.forEach((c, k) => { c.node.style.opacity = (k ? ramp(t, c.start, c.start + 0.35) : 1) * (k < fades.length - 1 ? 1 - ramp(t, c.end - 0.25, c.end) : 1); });
+          dots.forEach((d, i) => d.setAttribute("opacity", ramp(t, 3 + i * 0.5, 3.5 + i * 0.5)));
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        tl.to({ t: 0 }, { t: S.duration, duration: S.duration, ease: "none", onUpdate: () => render(tl.time()) }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        render(0);
+      })();
+    </script>
+  </body>
+</html>

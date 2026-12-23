@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Widget test page 2 | Pareto frontier</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: light-dark(#f7f7f5, #111317);
+      --surface: light-dark(#ffffff, #181b21);
+      --surface-2: light-dark(#f0f1f4, #21252d);
+      --text: light-dark(#17191d, #eceef2);
+      --text-muted: light-dark(#565c68, #a7adba);
+      --border: light-dark(#d4d7de, #3a404b);
+      --accent: light-dark(#3557c7, #8fa8ff);
+      --accent-ink: light-dark(#ffffff, #0d1230);
+      --good: light-dark(#197a46, #5fd394);
+      --bad: light-dark(#b3342d, #ff8f87);
+      --warn: light-dark(#955500, #ffbd5c);
+      --focus: light-dark(#1a4fd6, #9db8ff);
+      --radius: 8px;
+    }
+    body { margin: 0; padding: 0.75rem; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; line-height: 1.5; }
+    main { max-width: 68rem; margin: 0 auto; }
+    main > :not(h1) { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem; margin-block-end: 1rem; }
+  </style>
+  <script type="module">
+    // ?theme=dark|light forces a scheme. ?check=1 drives the controls and logs what was reported.
+    const query = new URLSearchParams(location.search);
+    if (query.get("theme")) document.documentElement.style.colorScheme = query.get("theme");
+    const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+    addEventListener("error", (e) => console.log(`CHECK ERROR ${e.message}`));
+    addEventListener("unhandledrejection", (e) => console.log(`CHECK ERROR ${e.reason}`));
+    if (query.has("check")) addEventListener("load", async () => {
+      for (let k = 0; k < 100 && document.querySelectorAll(".pk-readout").length < 3; k++) await wait(100);
+      await wait(300);
+      const $ = (sel) => document.querySelector(sel);
+      const say = (name, el) => console.log(`CHECK ${name}: ${el.querySelector(".pk-readout").textContent}`);
+      const set = (input, value) => { input.value = value; input.dispatchEvent(new Event("input")); };
+      const key = (el, k) => el.querySelector(".pk-handle").dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
+      const press = (el, text) => [...el.querySelectorAll("button")].find((b) => b.textContent === text).click();
+      const sc = $("pareto-schaffer");
+      say("schaffer start", sc);
+      key(sc, "ArrowLeft"); say("schaffer key left", sc);
+      set(sc.querySelector('[type="range"]'), 0); say("schaffer x=0", sc);
+      set(sc.querySelector('[type="range"]'), 0.8); set(sc.querySelectorAll('[type="range"]')[1], 0.25); say("schaffer x=0.8", sc);
+      const dim = $("pareto-dimensions");
+      dim.scrollIntoView(); await wait(400);
+      say("dimensions", dim);
+      set(dim.querySelectorAll('[type="range"]')[0], 500); await wait(600); say("dimensions 500", dim);
+      press(dim, "New sample"); await wait(600); say("dimensions new", dim);
+      set(dim.querySelectorAll('[type="range"]')[0], 100); await wait(600);
+      console.log(`CHECK table: ${dim.querySelector("tbody").textContent}`);
+      const box = $("pareto-edgeworth");
+      box.scrollIntoView(); await wait(200);
+      say("box start", box);
+      key(box, "ArrowRight"); say("box key right", box);
+      press(box, "Snap to contract curve"); say("box snapped", box);
+      press(box, "Give A everything"); say("box corner", box);
+      set(box.querySelector('[type="range"]'), 4); set(box.querySelectorAll('[type="range"]')[1], 6);
+      scrollTo(0, 0);
+      console.log(`CHECK width overflow: ${document.documentElement.scrollWidth - document.documentElement.clientWidth}`);
+    });
+  </script>
+  <script type="module" src="index.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Widget test page 2</h1>
+    <pareto-schaffer></pareto-schaffer>
+    <pareto-dimensions></pareto-dimensions>
+    <pareto-edgeworth></pareto-edgeworth>
+  </main>
+</body>
+</html>

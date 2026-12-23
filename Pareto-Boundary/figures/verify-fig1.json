@@ -1,0 +1,3 @@
+[["wait",1200],["key","Home"],["key","ArrowRight"],["key","ArrowRight"],["wait",1800],["shot","Pareto-Boundary/figures/shots/c-lit.png",null,2],
+["shot","Pareto-Boundary/figures/shots/c-zoom.png",null,4,[190,100,260,180]],
+["key","End"],["key","ArrowLeft"],["key","ArrowLeft"],["key","ArrowLeft"],["wait",1800],["shot","Pareto-Boundary/figures/shots/i-zoom.png",null,4,[190,120,300,220]],["lines","Pareto-Boundary/figures/shots/lines-i.png"]]

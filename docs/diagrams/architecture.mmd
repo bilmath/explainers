@@ -1,0 +1,22 @@
+flowchart TB
+  research["Research<br/>reports/ and research_notes/"]
+  model["Truth model<br/>Pareto-Boundary/model/"]
+  figures["Figures<br/>figures/*.mjs to figures/dist/"]
+  widgets["Widgets<br/>assets/widgets/"]
+  video["Video<br/>video/ to assets/video/"]
+  page["Page<br/>src/page.html + build.mjs to index.html"]
+  catalogue["Catalogue<br/>explainers.json, .claude/skills/, docs/"]
+  site["Site build<br/>scripts/build-site.mjs to _site/"]
+  pages["GitHub Pages"]
+  research --> model
+  research --> page
+  model --> figures
+  model --> widgets
+  model --> video
+  model --> page
+  figures --> page
+  widgets --> page
+  video --> page
+  page --> site
+  catalogue --> site
+  site --> pages

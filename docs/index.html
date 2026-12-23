@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050811">
+  <!--gen:head-->
+  <title>bilmath explainers</title>
+  <meta name="description" content="Math you can pick up and turn over: interactive explainers built from one tested model.">
+  <link rel="canonical" href="https://bilmath.github.io/explainers/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="bilmath explainers">
+  <meta property="og:description" content="Math you can pick up and turn over: interactive explainers built from one tested model.">
+  <meta property="og:url" content="https://bilmath.github.io/explainers/">
+  <meta property="og:image" content="https://bilmath.github.io/explainers/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--/gen-->
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/github-markdown-dark.css">
+  <link rel="stylesheet" href="assets/css/hljs.css">
+  <link rel="stylesheet" href="assets/css/katex.min.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/site.js"></script>
+  <script type="module" src="assets/js/md-viewer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28"><span><!--gen:name-->bilmath explainers<!--/gen--></span></a>
+    <nav aria-label="Sections">
+      <a href="#sec-explainers">Explainers</a>
+      <a href="#sec-pipeline">Pipeline</a>
+      <a href="#sec-gallery">Gallery</a>
+      <a href="#sec-skills">Skills</a>
+      <a href="#sec-quickstart">Quickstart</a>
+      <a href="#sec-docs">Docs</a>
+      <a data-link="repo" href="https://github.com/bilmath/explainers">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="sr-only"><!--gen:name-->bilmath explainers<!--/gen--></h1>
+      <img class="hero-banner" src="assets/hero.svg" width="1280" height="400" alt="Banner: a cost against time plot with a staircase joining the options that nothing beats.">
+      <div class="hero-compact">
+        <img src="assets/logo.svg" width="738" height="128" alt="">
+        <p class="tagline"><!--gen:tagline-->Math you can pick up and turn over: interactive explainers built from one tested model.<!--/gen--></p>
+      </div>
+      <dl class="counters" id="counters" aria-label="What is in the repository"></dl>
+      <div class="hero-actions">
+        <div class="code"><pre tabindex="0"><code id="hero-quickstart">Loading…</code></pre><button type="button" class="copy" data-copy="hero-quickstart">Copy</button></div>
+        <p class="links">
+          <a class="button primary" href="#sec-explainers">Open the explainers</a>
+          <a class="button" href="#sec-docs">Read the docs</a>
+          <a class="button" data-link="repo" href="https://github.com/bilmath/explainers">View on GitHub</a>
+        </p>
+      </div>
+      <noscript><p>This page builds its lists with JavaScript. The same material is in the <a data-link="repo" href="https://github.com/bilmath/explainers">repository</a>.</p></noscript>
+    </section>
+
+    <section id="sec-explainers" aria-labelledby="h-explainers">
+      <h2 id="h-explainers"><span class="ico" data-icon="optimization"></span>Explainers</h2>
+      <ul class="cards explainers" id="explainer-list"></ul>
+    </section>
+
+    <section id="sec-pipeline" aria-labelledby="h-pipeline">
+      <h2 id="h-pipeline"><span class="ico" data-icon="model"></span>How an explainer is made</h2>
+      <p class="lede">The numbers come from one tested model. Every later stage reads from it.</p>
+      <div id="pipeline" class="panel"></div>
+    </section>
+
+    <section id="sec-gallery" aria-labelledby="h-gallery">
+      <h2 id="h-gallery"><span class="ico" data-icon="figure"></span>Visual gallery</h2>
+      <ul class="cards gallery" id="gallery-list"></ul>
+    </section>
+
+    <section id="sec-skills" aria-labelledby="h-skills">
+      <h2 id="h-skills"><span class="ico" data-icon="skill"></span>Skill explorer</h2>
+      <div class="filters">
+        <label for="skill-search">Search skills</label>
+        <input id="skill-search" type="search" autocomplete="off" placeholder="figures, video, model…">
+        <div id="skill-pills" class="pills" role="group" aria-label="Filter by kind"></div>
+        <p id="skill-status" role="status"></p>
+      </div>
+      <ul class="cards" id="skill-list"></ul>
+    </section>
+
+    <section id="sec-quickstart" aria-labelledby="h-quickstart">
+      <h2 id="h-quickstart"><span class="ico" data-icon="algorithms"></span>Quickstart recipes</h2>
+      <ul class="cards recipes" id="recipe-list"></ul>
+    </section>
+
+    <section id="md-viewer" hidden tabindex="-1" aria-label="Document viewer" data-repo="bilmath/explainers" data-branch="main" data-docs-root="docs/" data-explainers="Pareto-Boundary">
+      <header class="md-toolbar">
+        <span id="md-title"></span>
+        <a id="md-raw" target="_blank" rel="noopener">View raw</a>
+        <a id="md-download" download>Download .md</a>
+        <a id="md-github" target="_blank" rel="noopener">View on GitHub</a>
+        <button id="md-copy" type="button">Copy Markdown</button>
+        <button id="md-close" type="button">Close</button>
+      </header>
+      <nav id="md-toc" aria-label="On this page" hidden></nav>
+      <article id="md-body" class="markdown-body"></article>
+    </section>
+
+    <section id="sec-docs" aria-labelledby="h-docs">
+      <h2 id="h-docs"><span class="ico" data-icon="research"></span>Documentation hub</h2>
+      <p class="lede">Every Markdown file on this site renders here, with the raw file one click away.</p>
+      <div id="doc-groups"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p><!--gen:name-->bilmath explainers<!--/gen--> · version <span id="version"></span> · <a data-link="repo" href="https://github.com/bilmath/explainers">source on GitHub</a></p>
+  </footer>
+
+  <dialog id="zoom" closedby="any" aria-labelledby="zoom-title">
+    <header><h2 id="zoom-title"></h2><a id="zoom-open" target="_blank" rel="noopener">Open full page</a><form method="dialog"><button>Close</button></form></header>
+    <div id="zoom-body"></div>
+  </dialog>
+</body>
+</html>

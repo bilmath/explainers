@@ -1,0 +1,277 @@
+{
+  "site": {
+    "name": "bilmath explainers",
+    "tagline": "Math you can pick up and turn over: interactive explainers built from one tested model.",
+    "repo": "https://github.com/bilmath/explainers",
+    "pages": "https://bilmath.github.io/explainers/",
+    "branch": "main"
+  },
+  "version": "0.1.0",
+  "counters": {
+    "explainers": 1,
+    "figures": 3,
+    "widgets": 6,
+    "skills": 4,
+    "modelTests": 16
+  },
+  "explainers": [
+    {
+      "slug": "Pareto-Boundary",
+      "title": "The Pareto frontier",
+      "summary": "When you cannot have it all: which options are still worth having, and how to find them.",
+      "status": "published",
+      "topics": [
+        "optimization",
+        "economics",
+        "algorithms"
+      ],
+      "level": "advanced high school to early graduate",
+      "model": "Pareto-Boundary/model/pareto.mjs",
+      "figures": [
+        "fig1-corner-test",
+        "fig2-straightedge",
+        "fig3-fence"
+      ],
+      "widgets": [
+        "pareto-dominance",
+        "pareto-sweep",
+        "pareto-weights",
+        "pareto-schaffer",
+        "pareto-dimensions",
+        "pareto-edgeworth"
+      ],
+      "video": "Pareto-Boundary/assets/video/pareto-frontier.mp4",
+      "report": "repo/reports/Pareto optimum and Pareto frontier.md",
+      "href": "Pareto-Boundary/",
+      "poster": "Pareto-Boundary/assets/video/pareto-frontier.jpg",
+      "modelTests": 16
+    }
+  ],
+  "skills": [
+    {
+      "name": "math-anatomy-figures",
+      "description": "Use when making an isometric anatomy figure, instrument-style diagram or interactive drawing that explains a MATH or operations-research concept (definition, theorem, algorithm, method). Triggers include \"make a figure for this concept\", \"show how this theorem works\", Pareto dominance or frontier, weighted sum, epsilon-constraint, convex hull, gradient descent, linear programming or simplex, eigenvectors, derivatives, Bayes' rule, or adding another figure to an existing math series.",
+      "category": "figures",
+      "path": "repo/skills/math-anatomy-figures/SKILL.md",
+      "source": ".claude/skills/math-anatomy-figures/SKILL.md",
+      "references": []
+    },
+    {
+      "name": "math-explainer",
+      "description": "Use when asked to explain, teach, visualise or \"make an explainer for\" a mathematical or operations-research concept (a definition, theorem, algorithm or method) as an interactive web page, a set of diagrams, a short video, or all three. Orchestrates the whole pipeline: research, a tested truth model, isometric anatomy figures, a Modern Web Guidance page with widgets, a HyperFrames video, verification and publishing. Start here, then follow the three companion skills.",
+      "category": "explainer",
+      "path": "repo/skills/math-explainer/SKILL.md",
+      "source": ".claude/skills/math-explainer/SKILL.md",
+      "references": []
+    },
+    {
+      "name": "math-explainer-video",
+      "description": "Use when making a short explainer video or animation of a maths or operations-research concept (an MP4 for a web page, \"animate this idea\", \"a 50-second explainer\", HyperFrames) with scene data taken from a tested model, plus poster, captions and transcript.",
+      "category": "video",
+      "path": "repo/skills/math-explainer-video/SKILL.md",
+      "source": ".claude/skills/math-explainer-video/SKILL.md",
+      "references": []
+    },
+    {
+      "name": "math-explainer-webapp",
+      "description": "Use when building or changing the web page of a maths or operations-research explainer (a long-form article with MathML, inline figures, interactive widgets and video), scaffolding a new concept folder, or when asked for \"an explainer page\", \"an interactive article\" or a page that follows Chrome's Modern Web Guidance. Static HTML, CSS and vanilla JS with no dependencies.",
+      "category": "webapp",
+      "path": "repo/skills/math-explainer-webapp/SKILL.md",
+      "source": ".claude/skills/math-explainer-webapp/SKILL.md",
+      "references": [
+        {
+          "title": "Modern Web Guidance digest: static interactive math explainers",
+          "path": "repo/skills/math-explainer-webapp/references/modern-web-guidance-digest.md"
+        }
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "kind": "figure",
+      "title": "Fig 1 · The corner test",
+      "href": "Pareto-Boundary/figures/dist/fig1-corner-test.html",
+      "explainer": "The Pareto frontier"
+    },
+    {
+      "kind": "figure",
+      "title": "Fig 2 · The straightedge",
+      "href": "Pareto-Boundary/figures/dist/fig2-straightedge.html",
+      "explainer": "The Pareto frontier"
+    },
+    {
+      "kind": "figure",
+      "title": "Fig 3 · The fence",
+      "href": "Pareto-Boundary/figures/dist/fig3-fence.html",
+      "explainer": "The Pareto frontier"
+    },
+    {
+      "kind": "mermaid",
+      "title": "Architecture",
+      "href": "diagrams/architecture.mmd",
+      "explainer": null
+    },
+    {
+      "kind": "mermaid",
+      "title": "Pipeline",
+      "href": "diagrams/pipeline.mmd",
+      "explainer": null
+    }
+  ],
+  "docs": [
+    {
+      "group": "Guides",
+      "title": "Documentation",
+      "path": "README.md",
+      "source": "docs/README.md"
+    },
+    {
+      "group": "Guides",
+      "title": "Purpose",
+      "path": "purpose.md",
+      "source": "docs/purpose.md"
+    },
+    {
+      "group": "Guides",
+      "title": "Architecture",
+      "path": "architecture.md",
+      "source": "docs/architecture.md"
+    },
+    {
+      "group": "Guides",
+      "title": "Running",
+      "path": "running.md",
+      "source": "docs/running.md"
+    },
+    {
+      "group": "Guides",
+      "title": "How to",
+      "path": "how-to.md",
+      "source": "docs/how-to.md"
+    },
+    {
+      "group": "Guides",
+      "title": "bilmath brand",
+      "path": "assets/BRAND.md",
+      "source": "docs/assets/BRAND.md"
+    },
+    {
+      "group": "Guides",
+      "title": "Figures",
+      "path": "figures.md",
+      "source": "docs/figures.md"
+    },
+    {
+      "group": "Guides",
+      "title": "The truth model",
+      "path": "model.md",
+      "source": "docs/model.md"
+    },
+    {
+      "group": "Guides",
+      "title": "Page and widgets",
+      "path": "page-and-widgets.md",
+      "source": "docs/page-and-widgets.md"
+    },
+    {
+      "group": "Guides",
+      "title": "Site",
+      "path": "site.md",
+      "source": "docs/site.md"
+    },
+    {
+      "group": "Guides",
+      "title": "Skills",
+      "path": "skills.md",
+      "source": "docs/skills.md"
+    },
+    {
+      "group": "Guides",
+      "title": "Video",
+      "path": "video.md",
+      "source": "docs/video.md"
+    },
+    {
+      "group": "Project",
+      "title": "bilmath explainers",
+      "path": "repo/README.md",
+      "source": "README.md"
+    },
+    {
+      "group": "Reports",
+      "title": "Pareto frontiers map trade-offs, not answers",
+      "path": "repo/reports/Pareto optimum and Pareto frontier.md",
+      "source": "reports/Pareto optimum and Pareto frontier.md"
+    },
+    {
+      "group": "Research notes",
+      "title": "Algorithms for computing and approximating Pareto frontiers",
+      "path": "repo/research_notes/Pareto optimum and Pareto frontier/algorithms.md",
+      "source": "research_notes/Pareto optimum and Pareto frontier/algorithms.md"
+    },
+    {
+      "group": "Research notes",
+      "title": "Pareto frontiers: applications, teaching, visualization, misconceptions",
+      "path": "repo/research_notes/Pareto optimum and Pareto frontier/applications_pedagogy.md",
+      "source": "research_notes/Pareto optimum and Pareto frontier/applications_pedagogy.md"
+    },
+    {
+      "group": "Research notes",
+      "title": "History and economics of Pareto optimality",
+      "path": "repo/research_notes/Pareto optimum and Pareto frontier/economics_history.md",
+      "source": "research_notes/Pareto optimum and Pareto frontier/economics_history.md"
+    },
+    {
+      "group": "Research notes",
+      "title": "Formal mathematics of Pareto optimality and the Pareto frontier",
+      "path": "repo/research_notes/Pareto optimum and Pareto frontier/formal_math.md",
+      "source": "research_notes/Pareto optimum and Pareto frontier/formal_math.md"
+    },
+    {
+      "group": "Explainer material",
+      "title": "The Pareto frontier in 50 seconds: transcript",
+      "path": "Pareto-Boundary/assets/video/pareto-frontier.transcript.md",
+      "source": "Pareto-Boundary/assets/video/pareto-frontier.transcript.md"
+    },
+    {
+      "group": "Skills",
+      "title": "Math anatomy figures",
+      "path": "repo/skills/math-anatomy-figures/SKILL.md",
+      "source": ".claude/skills/math-anatomy-figures/SKILL.md"
+    },
+    {
+      "group": "Skills",
+      "title": "Math explainer",
+      "path": "repo/skills/math-explainer/SKILL.md",
+      "source": ".claude/skills/math-explainer/SKILL.md"
+    },
+    {
+      "group": "Skills",
+      "title": "Math explainer video",
+      "path": "repo/skills/math-explainer-video/SKILL.md",
+      "source": ".claude/skills/math-explainer-video/SKILL.md"
+    },
+    {
+      "group": "Skills",
+      "title": "Math explainer web page",
+      "path": "repo/skills/math-explainer-webapp/SKILL.md",
+      "source": ".claude/skills/math-explainer-webapp/SKILL.md"
+    }
+  ],
+  "icons": [
+    "algorithms",
+    "calculus",
+    "economics",
+    "figure",
+    "geometry",
+    "graph-theory",
+    "linear-algebra",
+    "model",
+    "optimization",
+    "probability",
+    "research",
+    "skill",
+    "video",
+    "widget"
+  ]
+}

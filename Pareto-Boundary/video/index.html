@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <!-- index.html is generated from src/composition.src by generate.mjs. Edit the source. -->
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/scene-data.js"></script>
+    <style>
+      :root { --ground: #0b0d10; --ink: #ece8df; --accent: #f2b134; --muted: #99a1ab; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; background: var(--ground); color: var(--ink); font-family: Inter; }
+      .cap { position: absolute; left: 192px; width: 1536px; text-align: center; }
+      .top { top: 88px; }
+      .top .h { font-size: 66px; font-weight: 700; line-height: 1.2; }
+      .top .s { font-size: 46px; font-weight: 400; color: var(--muted); margin-top: 8px; line-height: 1.2; }
+      .card { top: 0; height: 1080px; }
+      .card .fade { height: 1080px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+      .title .h { font-size: 128px; font-weight: 700; line-height: 1.2; }
+      .title .s { font-size: 60px; color: var(--muted); margin-top: 28px; }
+      .close .h { font-size: 84px; font-weight: 700; line-height: 1.25; max-width: 1500px; text-wrap: balance; }
+      .close .s { font-size: 54px; color: var(--accent); margin-top: 48px; }
+      #chart { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; font-family: Inter; }
+      #chart text { fill: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51" data-width="1920" data-height="1080">
+      <svg id="chart" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+      <div id="cap0" class="clip cap card title" data-start="0" data-duration="4" data-track-index="1" data-hold><div class="fade" id="fade0"><div class="h">The Pareto frontier</div><div class="s">When you can't have it all</div></div></div>
+      <div id="cap1" class="clip cap top" data-start="4" data-duration="6" data-track-index="1"><div class="fade" id="fade1"><div class="h">Twelve options. Two scores.</div><div class="s">Cost and time: smaller is better on both.</div></div></div>
+      <div id="cap2" class="clip cap top" data-start="10" data-duration="3.5" data-track-index="1"><div class="fade" id="fade2"><div class="h">Is H a good choice?</div><div class="s">Look for options better on both counts.</div></div></div>
+      <div id="cap3" class="clip cap top" data-start="13.5" data-duration="5.5" data-track-index="1"><div class="fade" id="fade3"><div class="h">B and C beat H on cost and on time.</div><div class="s">H is dominated.</div></div></div>
+      <div id="cap4" class="clip cap top" data-start="19" data-duration="4.5" data-track-index="1"><div class="fade" id="fade4"><div class="h">Run the same test on every option.</div><div class="s">Dominated options turn hollow.</div></div></div>
+      <div id="cap5" class="clip cap top" data-start="23.5" data-duration="3.5" data-track-index="1"><div class="fade" id="fade5"><div class="h">What's left is the Pareto frontier.</div><div class="s">6 options remain: A–F.</div></div></div>
+      <div id="cap6" class="clip cap top" data-start="27" data-duration="6" data-track-index="1"><div class="fade" id="fade6"><div class="h">Along it, every gain costs something.</div><div class="s">Cost rises as time falls.</div></div></div>
+      <div id="cap7" class="clip cap top" data-start="33" data-duration="5.3" data-track-index="1"><div class="fade" id="fade7"><div class="h">Pick with weights?</div><div class="s">Slide an equal-score line out from the origin.</div></div></div>
+      <div id="cap8" class="clip cap top" data-start="38.3" data-duration="2.7" data-track-index="1"><div class="fade" id="fade8"><div class="h">A weighted sum never finds C.</div><div class="s">It sits in a dent in the frontier.</div></div></div>
+      <div id="cap9" class="clip cap top" data-start="41" data-duration="2.8" data-track-index="1"><div class="fade" id="fade9"><div class="h">Cap one, minimise the other.</div><div class="s">Allow only time ≤ 6.</div></div></div>
+      <div id="cap10" class="clip cap top" data-start="43.8" data-duration="3.2" data-track-index="1"><div class="fade" id="fade10"><div class="h">Cap one, minimise the other.</div><div class="s">The cheapest allowed option is C.</div></div></div>
+      <div id="cap11" class="clip cap card close" data-start="47" data-duration="4" data-track-index="1"><div class="fade" id="fade11"><div class="h">Pareto-optimal: you can't improve one score without worsening another.</div><div class="s">Choosing among them takes a preference.</div></div></div>
+    </div>
+    <script>
+      (function () {
+        const S = window.SCENE;
+        const X = (c) => 400 + c * 92;
+        const Y = (v) => 920 - v * 60;
+        const INK = "#ece8df", ACC = "#f2b134", MUTED = "#99a1ab", BG = "#0b0d10";
+        const svg = document.getElementById("chart");
+        const el = (name, attrs, parent, text) => {
+          const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+          for (const k in attrs) node.setAttribute(k, attrs[k]);
+          if (text !== undefined) node.textContent = text;
+          (parent || svg).appendChild(node);
+          return node;
+        };
+        const set = (node, attrs) => { for (const k in attrs) node.setAttribute(k, attrs[k]); };
+        const clamp = (x) => Math.max(0, Math.min(1, x));
+        const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+        const ramp = (t, a, b) => ease(clamp((t - a) / (b - a)));
+        const span = (t, a, b, f = 0.3) => ramp(t, a, a + f) * (1 - ramp(t, b - f, b));
+        const mix = (a, b, k) => a + (b - a) * k;
+        const P = S.options.map((o) => [X(o.cost), Y(o.time)]);
+
+        // Axes
+        const axes = el("g", {});
+        const ticks = el("g", {}, axes);
+        for (let v = 0; v <= 10; v += 2) {
+          el("text", { x: X(v), y: 958, "text-anchor": "middle", "font-size": 30, style: "fill:" + MUTED }, ticks, v);
+          if (v) el("text", { x: 378, y: Y(v) + 11, "text-anchor": "end", "font-size": 30, style: "fill:" + MUTED }, ticks, v);
+        }
+        const xAxis = el("path", { d: `M${X(0)} ${Y(0)}H${X(10) + 30}`, stroke: INK, "stroke-width": 4, fill: "none" }, axes);
+        const yAxis = el("path", { d: `M${X(0)} ${Y(0)}V${Y(10) - 20}`, stroke: INK, "stroke-width": 4, fill: "none" }, axes);
+        const heads = el("g", {}, axes);
+        el("path", { d: `M${X(10) + 48} ${Y(0)}l-24 -12v24z`, fill: INK }, heads);
+        el("path", { d: `M${X(0)} ${Y(10) - 38}l-12 24h24z`, fill: INK }, heads);
+        const labels = el("g", {}, axes);
+        el("text", { x: X(5), y: 1012, "text-anchor": "middle", "font-size": 40, "font-weight": 700 }, labels, "Cost → smaller is better");
+        el("text", { x: 220, y: 560, "text-anchor": "middle", "font-size": 46, "font-weight": 700 }, labels, "Time ↑");
+        el("text", { x: 220, y: 610, "text-anchor": "middle", "font-size": 34, style: "fill:" + MUTED }, labels, "smaller");
+        el("text", { x: 220, y: 650, "text-anchor": "middle", "font-size": 34, style: "fill:" + MUTED }, labels, "is better");
+
+        // "Better on both counts" corner, the cap, the staircase, the score line, the scan line
+        const zone = el("rect", { fill: INK, "fill-opacity": 0.11 });
+        const corner = el("path", { stroke: INK, "stroke-width": 4, "stroke-dasharray": "14 10", fill: "none" });
+        const capZone = el("rect", { x: X(0), y: Y(10), width: X(10) - X(0), fill: MUTED, "fill-opacity": 0.16 });
+        const capLine = el("path", { stroke: INK, "stroke-width": 6, fill: "none" });
+        const capText = el("text", { x: X(7), "text-anchor": "middle", "font-size": 40, "font-weight": 700 }, svg, `time ≤ ${S.cap}`);
+        const stair = el("path", { d: "M" + S.staircase.map((p) => `${X(p[0])} ${Y(p[1])}`).join("L"), stroke: ACC, "stroke-width": 7, "stroke-linejoin": "round", fill: "none", pathLength: 100, "stroke-dasharray": "100 120" });
+        const score = el("path", { stroke: INK, "stroke-width": 6, fill: "none" });
+        const scan = el("path", { stroke: INK, "stroke-width": 4, "stroke-dasharray": "6 10", fill: "none" });
+
+        // Options
+        const dots = S.options.map((o, i) => {
+          const g = el("g", { id: "opt-" + o.id });
+          const ring = el("circle", { cx: P[i][0], cy: P[i][1], r: 30, fill: "none", "stroke-width": 6, stroke: INK }, g);
+          const dot = el("circle", { cx: P[i][0], cy: P[i][1], r: 15, "stroke-width": 5 }, g);
+          // B and C label to the left so no guide line runs through them.
+          const [dx, dy, anchor] = o.id === "B" ? [-42, 14, "end"] : o.id === "C" ? [-30, 56, "end"] : [22, -18, "start"];
+          const name = el("text", { x: P[i][0] + dx, y: P[i][1] + dy, "text-anchor": anchor, "font-size": 44, "font-weight": 700, style: `paint-order:stroke;stroke:${BG};stroke-width:10px` }, g, o.id);
+          return { g, ring, dot, name };
+        });
+
+        // Side panel (x 1390–1728)
+        const panel = (name) => el("g", { id: name });
+        const text = (g, y, size, value, color, weight) => el("text", { x: 1400, y, "font-size": size, "font-weight": weight || 400, style: "fill:" + (color || INK) }, g, value);
+        const bars = panel("bars");
+        const walkName = text(bars, 420, 64, "", ACC, 700);
+        const costText = text(bars, 520, 40, "");
+        const costBar = el("rect", { x: 1400, y: 545, height: 34, fill: ACC }, bars);
+        const timeText = text(bars, 660, 40, "");
+        const timeBar = el("rect", { x: 1400, y: 685, height: 34, fill: INK }, bars);
+        const weights = panel("weights");
+        text(weights, 460, 38, "Weight on cost", MUTED);
+        const wText = text(weights, 535, 72, "", INK, 700);
+        const wPick = text(weights, 630, 52, "", ACC, 700);
+        const capPanel = panel("capPanel");
+        text(capPanel, 460, 38, "Within the cap,", MUTED);
+        text(capPanel, 510, 38, "cheapest:", MUTED);
+        const capPick = text(capPanel, 620, 96, S.options[S.capped].id, ACC, 700);
+        const never = el("text", { x: P[S.missed][0] + 40, y: P[S.missed][1] - 36, "font-size": 36, "font-weight": 700 }, svg, "never picked");
+
+        const show = (node, o) => set(node, { opacity: o.toFixed(3) });
+        const fades = S.captions.map((c, k) => ({ ...c, node: document.getElementById("fade" + k) }));
+
+        // Everything visible is a pure function of t.
+        function render(t) {
+          fades.forEach((c, k) => {
+            const inK = k === 0 ? 1 : ramp(t, c.start, c.start + 0.35);
+            const outK = k === fades.length - 1 ? 0 : ramp(t, c.end - 0.25, c.end);
+            c.node.style.opacity = (inK * (1 - outK)).toFixed(3);
+          });
+
+          show(svg, ramp(t, 4, 4.3) * (1 - ramp(t, 46.7, 47)));
+          const draw = ramp(t, 4.1, 5.4);
+          for (const a of [xAxis, yAxis]) set(a, { "stroke-dasharray": `${draw * 1100} 1200` });
+          show(heads, ramp(t, 5.2, 5.5));
+          show(ticks, ramp(t, 5.0, 5.6));
+          show(labels, ramp(t, 4.8, 5.5));
+
+          // Corner: rests on H, then glides over every option in turn.
+          let cx = 0, cy = 0, zoneO = 0, grow = 1;
+          if (t >= 10 && t < 19) {
+            [cx, cy] = P[S.hero];
+            grow = ramp(t, 10.8, 12.3);
+            zoneO = span(t, 10.8, 19);
+          }
+          const T0 = 19.3, STEP = 0.34;
+          if (t >= 19 && t < 23.5) {
+            const k = Math.max(0, Math.min(S.options.length - 1, Math.floor((t - T0) / STEP)));
+            const m = k === 0 ? 1 : ramp(t, T0 + k * STEP, T0 + k * STEP + 0.2);
+            cx = mix(P[Math.max(0, k - 1)][0], P[k][0], m);
+            cy = mix(P[Math.max(0, k - 1)][1], P[k][1], m);
+            zoneO = span(t, 19.1, 23.5);
+          }
+          set(zone, { x: mix(cx, X(0), grow), y: cy, width: Math.max(0, (cx - X(0)) * grow), height: Math.max(0, (Y(0) - cy) * grow) });
+          set(corner, { d: `M${mix(cx, X(0), grow)} ${cy}H${cx}V${mix(cy, Y(0), grow)}` });
+          show(zone, zoneO);
+          show(corner, zoneO);
+
+          const s = ramp(t, 23.6, 25.6);
+          set(stair, { "stroke-dashoffset": 100 * (1 - s) });
+          show(stair, (s > 0 ? 1 : 0) * (1 - 0.6 * ramp(t, 33, 33.6)));
+
+          // Options
+          S.options.forEach((o, i) => {
+            const d = dots[i];
+            const pop = ramp(t, 5.6 + i * 0.22, 6.0 + i * 0.22);
+            show(d.g, pop);
+            let dim = 0;
+            if (o.dominated) dim = i === S.hero ? ramp(t, 16, 16.8) : ramp(t, T0 + i * STEP + 0.2, T0 + i * STEP + 0.5);
+            const onFront = !o.dominated ? ramp(t, 23.6, 24.6) : 0;
+            const color = dim > 0.5 ? MUTED : onFront > 0.5 ? ACC : INK;
+            set(d.dot, { fill: dim > 0.5 ? BG : color, stroke: color, r: mix(4, dim > 0.5 ? 13 : 15, pop) });
+            d.name.style.fill = dim > 0.5 ? MUTED : INK;
+            const above = o.time > S.cap ? ramp(t, 42.4, 43) : 0;
+            show(d.dot, 1 - 0.55 * above);
+            show(d.name, 1 - 0.45 * above);
+            let ring = 0, ringColor = INK;
+            if (S.beatsHero.includes(i)) ring = span(t, 13.6, 19);
+            if (i === S.hero) ring = span(t, 10.1, 13.4);
+            if (i === S.missed) ring = Math.max(ring, span(t, 38.4, 41));
+            if (i === S.capped) { const k = span(t, 44.4, 47); if (k > ring) { ring = k; ringColor = ACC; } }
+            set(d.ring, { stroke: ringColor, r: i === S.missed && t > 38 && t < 41 ? 28 : 32, "stroke-dasharray": i === S.missed && t > 38 && t < 41 ? "10 8" : "none" });
+            show(d.ring, ring);
+          });
+
+          // Walk along the frontier
+          const W0 = 27.5, HOP = 0.95;
+          const k = Math.max(0, Math.min(S.front.length - 1, Math.floor((t - W0) / HOP)));
+          const m = k === 0 ? 1 : ramp(t, W0 + k * HOP, W0 + k * HOP + 0.45);
+          const here = S.front[k], from = S.front[Math.max(0, k - 1)];
+          const at = m > 0.5 ? here : from;
+          const walk = span(t, 27.2, 33);
+          show(bars, walk);
+          if (walk > 0) {
+            walker.setAttribute("cx", mix(P[from][0], P[here][0], m));
+            walker.setAttribute("cy", mix(P[from][1], P[here][1], m));
+            const o = S.options[at];
+            walkName.textContent = "Option " + o.id;
+            costText.textContent = `Cost  $${Math.round(o.cost * 100)}`;
+            timeText.textContent = `Time  ${o.time.toFixed(1)} h`;
+            set(costBar, { width: 32 * mix(S.options[from].cost, S.options[here].cost, m) });
+            set(timeBar, { width: 32 * mix(S.options[from].time, S.options[here].time, m) });
+          }
+          show(walker, walk);
+
+          // Equal-score line: w*cost + (1-w)*time = score, clipped to the plot
+          const lineO = span(t, S.line.start, 41);
+          const f = Math.max(0, Math.min(S.line.frames.length - 1, Math.round((t - S.line.start) * S.fps)));
+          const [w, sc, pick] = S.line.frames[f];
+          const ends = [];
+          const add = (c, v) => { if (c >= -1e-9 && c <= 10 + 1e-9 && v >= -1e-9 && v <= 10 + 1e-9) ends.push([X(c), Y(v)]); };
+          add(0, sc / (1 - w)); add(sc / w, 0); add(10, (sc - 10 * w) / (1 - w)); add((sc - 10 * (1 - w)) / w, 10);
+          ends.sort((a, b) => a[0] - b[0]);
+          set(score, { d: ends.length > 1 ? `M${ends[0]}L${ends[ends.length - 1]}` : "M0 0" });
+          show(score, ends.length > 1 ? lineO : 0);
+          show(weights, lineO);
+          wText.textContent = w.toFixed(2);
+          wPick.textContent = pick >= 0 ? "picks " + S.options[pick].id : "";
+          if (pick >= 0 && t >= S.line.start && t < 41) {
+            set(dots[pick].ring, { stroke: ACC, r: 30, "stroke-dasharray": "none" });
+            show(dots[pick].ring, lineO);
+          }
+          show(never, span(t, 38.5, 41));
+
+          // Cap, then the cheapest allowed option
+          const drop = ramp(t, 41.6, 42.8);
+          const y = mix(Y(10), Y(S.cap), drop);
+          const capO = span(t, 41.4, 47);
+          set(capLine, { d: `M${X(0)} ${y}H${X(10)}` });
+          set(capZone, { height: y - Y(10) });
+          set(capText, { y: y - 18 });
+          show(capLine, capO); show(capZone, capO); show(capText, capO);
+          const c = S.options[S.capped].cost;
+          const sx = X(c * ramp(t, 43.2, 44.4));
+          set(scan, { d: `M${sx} ${Y(0)}V${Y(S.cap)}` });
+          show(scan, span(t, 43.2, 47));
+          show(capPanel, span(t, 44.3, 47));
+        }
+
+        const walker = el("circle", { r: 34, fill: "none", stroke: INK, "stroke-width": 8 });
+
+        const tl = gsap.timeline({ paused: true });
+        const clock = { t: 0 };
+        tl.to(clock, { t: S.duration, duration: S.duration, ease: "none", onUpdate: () => render(tl.time()) }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        render(0);
+      })();
+    </script>
+  </body>
+</html>

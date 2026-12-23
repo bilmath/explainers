@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch {}
+  </script>
+  <meta name="text-scale" content="scale">
+  <title>The Pareto frontier, explained | Math explainers</title>
+  <meta name="description" content="A choice is Pareto optimal when nothing can get better without something else getting worse. An interactive guide to dominance and the Pareto frontier.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1d26" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Pareto frontier, explained">
+  <meta property="og:description" content="Dominance, trade-offs and the Pareto frontier, with diagrams you can move.">
+  <meta property="og:image" content="assets/og.png">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/explainer.css">
+  <link rel="stylesheet" href="assets/pareto.css">
+  <script src="assets/explainer.js" defer></script>
+  <script type="module" src="assets/widgets/index.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="site-title" href="#content">The Pareto frontier</a>
+    <fieldset class="theme" hidden>
+      <legend class="visually-hidden">Colour theme</legend>
+      <label><input type="radio" name="theme" value="system"><span>System</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+  </header>
+
+  <div class="page">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents<span class="toc-current"></span></summary>
+        <ol role="list">
+          <li><a href="#trip">One trip, twelve ways</a></li>
+          <li><a href="#dominance">Dominance</a></li>
+          <li><a href="#frontier">The frontier</a></li>
+          <li><a href="#weights">Choosing with weights</a></li>
+          <li><a href="#caps">Caps instead of weights</a></li>
+          <li><a href="#smooth">Smooth frontiers</a></li>
+          <li><a href="#computing">Computing it</a></li>
+          <li><a href="#many">More objectives</a></li>
+          <li><a href="#economics">Economics</a></li>
+          <li><a href="#myths">Misconceptions</a></li>
+          <li><a href="#uses">Where it is used</a></li>
+          <li><a href="#history">A short history</a></li>
+          <li><a href="#glossary">Glossary</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <main>
+      <div class="flow">
+        <p class="eyebrow">Math explainers</p>
+        <h1 id="content" tabindex="-1">The Pareto frontier</h1>
+        <p class="lede">A choice is Pareto optimal when you cannot make anything about it better without making something else worse. The Pareto frontier is the collection of all such choices.[@mathworld][@wiki-front]</p>
+        <figure class="video">
+          <video controls muted playsinline loading="lazy" preload="none" width="1280" height="720" poster="assets/video/pareto-frontier.jpg" aria-describedby="video-note">
+            <source src="assets/video/pareto-frontier.mp4" type="video/mp4">
+            <p><a href="assets/video/pareto-frontier.mp4">Download the video</a>.</p>
+          </video>
+          <figcaption id="video-note">A silent, 50-second overview. The text on screen is the narration, and a transcript follows.</figcaption>
+        </figure>
+        <details class="note">
+          <summary>Video transcript</summary>
+          <!-- model: transcript -->
+        </details>
+      </div>
+
+      <section class="flow" id="trip" tabindex="-1">
+        <h2>One trip, twelve ways</h2>
+        <p class="takeaway">When you care about two things at once, there is often no single best option. There is still a clear set of options nobody should pick.</p>
+        <p>You want to make a trip. You found twelve ways to do it, labelled A to L. Each has a cost and a travel time, and you want both to be small. In math, each thing you want to make small or large is called an <a class="term" href="#g-objective">objective</a>.</p>
+        <!-- model: options-table -->
+        <p>The last column is what the rest of this page explains.</p>
+      </section>
+
+      <section class="flow" id="dominance" tabindex="-1">
+        <h2>Dominance: at least as good everywhere, better somewhere</h2>
+        <p class="takeaway">Drop an option if another one is no worse on every count and better on at least one.</p>
+        <p>Compare B and G. B costs $200 and takes 6.5 hours. G costs $300 and takes 8 hours. B is better on both, so nobody who cares only about cost and time should pick G. We say B <a class="term" href="#g-dominance">dominates</a> G.[@wiki-front]</p>
+        <p>Ties are allowed. D and I both cost $500, but D takes 3 hours and I takes 5. D is no worse on cost and better on time, so D dominates I.</p>
+        <p>When smaller is better for every objective, the rule for option <math><mi>a</mi></math> dominating option <math><mi>b</mi></math> is:</p>
+        <math display="block" aria-label="a dominates b exactly when a i is at most b i for every i, and a j is less than b j for at least one j">
+          <mrow><mi>a</mi><mtext>&#160;dominates&#160;</mtext><mi>b</mi><mo>&#x21D4;</mo><mrow><mo>&#x2200;</mo><mi>i</mi><mo lspace="0.2em">:</mo><msub><mi>a</mi><mi>i</mi></msub><mo>&#x2264;</mo><msub><mi>b</mi><mi>i</mi></msub></mrow><mspace width="0.6em"/><mtext>and</mtext><mspace width="0.6em"/><mrow><mo>&#x2203;</mo><mi>j</mi><mo lspace="0.2em">:</mo><msub><mi>a</mi><mi>j</mi></msub><mo>&lt;</mo><msub><mi>b</mi><mi>j</mi></msub></mrow></mrow>
+        </math>
+        <p>Some pairs cannot be compared. B is cheaper than C, but C is faster than B. Neither dominates the other.</p>
+        <p>There is a picture for this. Stand on one option and look toward cheaper and faster. That corner of the plot holds every option that dominates yours. If the corner is empty, nothing beats you.</p>
+        <!-- figure: fig1-corner-test -->
+        <figure class="widget">
+          <pareto-dominance><p>Interactive (needs JavaScript): pick one of the twelve options to see which options sit in its better corner and which ones it dominates.</p></pareto-dominance>
+          <figcaption>Pick an option. An empty better corner means it is not dominated.</figcaption>
+        </figure>
+      </section>
+
+      <section class="flow" id="frontier" tabindex="-1">
+        <h2>The frontier: what is left</h2>
+        <p class="takeaway">The options that nothing dominates form the Pareto frontier. Here they are <!-- model: frontier-list -->.</p>
+        <p>Each of these is <a class="term" href="#g-efficient">Pareto optimal</a>, also called Pareto efficient or non-dominated. Moving from one to another always gains on one objective and loses on the other. Going from B to C saves 0.9 hours and costs $150 more. That exchange is a <em>trade-off</em>.</p>
+        <p>With a finite list of options, the edge of the dominated region looks like a staircase. Draw it with flat and upright steps only. A straight diagonal between two options would suggest in-between options that do not exist.</p>
+        <h3>Decisions and results</h3>
+        <p>Texts often separate two sets. The <a class="term" href="#g-set">Pareto set</a> holds the choices themselves, such as which route you take. The <a class="term" href="#g-front">Pareto front</a> holds their scores, the points on the plot. Some sources, including Wikipedia, use the two names for the same thing.[@emmerich][@wiki-front]</p>
+        <h3>Weak and strong optimality</h3>
+        <p>Option I is a border case. D beats it on time but only ties it on cost. No option is strictly better than I on <em>both</em> counts, so I is <a class="term" href="#g-weak">weakly Pareto optimal</a>. It is still not Pareto optimal, because D dominates it.[@mathworld]</p>
+        <h3>Two reference points</h3>
+        <p>The <a class="term" href="#g-ideal">ideal point</a> takes the best value of each objective on its own. Here it is <math><!-- model: ideal --></math>, written as (cost in $100, hours). No option reaches it. The <a class="term" href="#g-nadir">nadir point</a> takes the worst value of each objective among frontier options only: <math><!-- model: nadir --></math>. Together they box in the frontier.[@emmerich]</p>
+        <h3>When bigger is better</h3>
+        <p>If you want to maximise an objective, such as accuracy or profit, the better direction on that axis flips. You can also just change the sign of the score and minimise it. As a thought experiment, if someone wanted the trip to be expensive and long, the frontier of the same twelve points would be <!-- model: max-frontier -->.</p>
+      </section>
+
+      <section class="flow" id="weights" tabindex="-1">
+        <h2>Choosing with weights</h2>
+        <p class="takeaway">Adding up weighted scores picks a frontier point, but it cannot reach all of them.</p>
+        <p>The frontier removes bad options. It does not choose among the good ones. That needs your preferences. A common method is the <a class="term" href="#g-weighted">weighted sum</a>: give each objective a weight, multiply, add, and take the smallest total.</p>
+        <math display="block" aria-label="minimise over x the sum over i of w i times f i of x">
+          <mrow><munder><mi>min</mi><mi>x</mi></munder><mo>&#x2061;</mo><munder><mo>&#x2211;</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow>
+        </math>
+        <p>If every weight is positive, the winner is Pareto optimal.[@ehrgott] The reverse fails. On the plot, a fixed pair of weights is a tilted straight line. Picture sliding that line in from the best corner until it first touches a point. It can only touch points on the outer rim of the set, its <a class="term" href="#g-hull">convex hull</a>.[@boyd]</p>
+        <!-- figure: fig2-straightedge -->
+        <p>Option C is on the frontier, but it sits in a dent. A straight line from B to D passes through cost $350 at 4.75 hours. C costs $350 and takes 5.6 hours, so it lies behind that line. Any line that reaches C has already hit B or D. No weights make <!-- model: dent-list --> win.</p>
+        <div class="table-wrap" role="region" aria-label="Weighted sum winners" tabindex="0"><!-- model: weight-winners --></div>
+        <p>Points that some weighted sum can find are called <em>supported</em>. The others are <em>unsupported</em>. When the set of achievable results is convex, weights can reach essentially the whole frontier. When it is not, smaller weight steps do not help.[@boyd][@konen] Weights also depend on units: change hours to minutes and the same numbers mean something else.</p>
+        <figure class="widget">
+          <pareto-weights><p>Interactive (needs JavaScript): move a weight slider, watch the tilted line move, and see that it never selects C.</p></pareto-weights>
+          <figcaption>Change the weight and watch which option wins.</figcaption>
+        </figure>
+      </section>
+
+      <section class="flow" id="caps" tabindex="-1">
+        <h2>Caps instead of weights</h2>
+        <p class="takeaway">Limit one objective and optimise the other. Done with the right limits, this reaches every frontier point, dents included.</p>
+        <p>Say you must arrive within 5.6 hours. Among the options that meet that limit, take the cheapest. The answer is C. This is the <a class="term" href="#g-epsilon">epsilon-constraint method</a>. The limit is called <math><mi>&#x3B5;</mi></math> (epsilon).</p>
+        <math display="block" aria-label="minimise f 1 of x, subject to f 2 of x at most epsilon">
+          <mrow><mi>min</mi><mo>&#x2061;</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mspace width="1em"/><mtext>subject to</mtext><mspace width="1em"/><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>&#x2264;</mo><mi>&#x3B5;</mi></mrow>
+        </math>
+        <p>It needs no convexity. One catch: if several options tie on the objective you optimise, a solver may return a weakly optimal one. Break ties with the other objective.[@ehrgott]</p>
+        <!-- figure: fig3-fence -->
+        <p>A related tool is the <a class="term" href="#g-chebyshev">weighted Chebyshev</a> method. Instead of adding the weighted gaps to the ideal point, it makes the largest one as small as possible: <math display="inline"><mrow><mi>min</mi><mo>&#x2061;</mo><munder><mi>max</mi><mi>i</mi></munder><mo>&#x2061;</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>&#x2212;</mo><msubsup><mi>z</mi><mi>i</mi><mo>*</mo></msubsup><mo stretchy="false">)</mo></mrow></math>. Its level lines are corners rather than straight lines, so it can reach into dents. It too may return weakly optimal points unless a tiny extra term is added.[@emmerich]</p>
+      </section>
+
+      <section class="flow" id="smooth" tabindex="-1">
+        <h2>Smooth frontiers</h2>
+        <p class="takeaway">When choices vary continuously, the frontier becomes a curve, and its slope is the exchange rate between objectives.</p>
+        <p>Schaffer's problem is a standard test case. You choose one number <math><mi>x</mi></math> and want both of these small:[@deb]</p>
+        <math display="block" aria-label="f 1 equals x squared; f 2 equals the square of x minus 2">
+          <mrow><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo separator="true">,</mo><mspace width="1.5em"/><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>&#x2212;</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow>
+        </math>
+        <p>The first is best at <math><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow></math>, the second at <math><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math>. Every <math><mi>x</mi></math> from 0 to 2 is Pareto optimal. That interval lives in <em>decision space</em>. Its image in <em>objective space</em> is the curve</p>
+        <math display="block" aria-label="f 2 equals the square of 2 minus the square root of f 1, for f 1 from 0 to 4">
+          <mrow><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><msup><mrow><mo>(</mo><mn>2</mn><mo>&#x2212;</mo><msqrt><msub><mi>f</mi><mn>1</mn></msub></msqrt><mo>)</mo></mrow><mn>2</mn></msup><mo separator="true">,</mo><mspace width="1em"/><mn>0</mn><mo>&#x2264;</mo><msub><mi>f</mi><mn>1</mn></msub><mo>&#x2264;</mo><mn>4</mn></mrow>
+        </math>
+        <figure class="widget">
+          <pareto-schaffer><p>Interactive (needs JavaScript): move x and watch the matching point travel along the curve in objective space.</p></pareto-schaffer>
+          <figcaption>Left: the choice. Right: its two scores.</figcaption>
+        </figure>
+        <p>The slope of the curve says how much of <math><msub><mi>f</mi><mn>2</mn></msub></math> you give up per unit gained in <math><msub><mi>f</mi><mn>1</mn></msub></math>. Here it is <math><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>&#x2212;</mo><mn>2</mn><mo stretchy="false">)</mo><mo>/</mo><mi>x</mi></mrow></math>. At <math><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow></math> the point is (1, 1) and the slope is &#x2212;1: an even trade. Near the ends, a small gain on one side costs a great deal on the other.</p>
+        <h3>The first-order test</h3>
+        <p>Kuhn and Tucker's conditions give a calculus check. At a Pareto optimum with no active constraints, the gradients of the objectives (their directions of steepest increase) can be balanced against each other with weights that are not negative and add to 1:[@gebken]</p>
+        <math display="block" aria-label="sum over i of lambda i times the gradient of f i at x star equals zero, with every lambda i at least zero and the lambdas adding to one">
+          <mrow><munder><mo>&#x2211;</mo><mi>i</mi></munder><msub><mi>&#x3BB;</mi><mi>i</mi></msub><mo>&#x2207;</mo><msub><mi>f</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msup><mi>x</mi><mo>*</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mspace width="1em"/><msub><mi>&#x3BB;</mi><mi>i</mi></msub><mo>&#x2265;</mo><mn>0</mn><mo separator="true">,</mo><mspace width="1em"/><munder><mo>&#x2211;</mo><mi>i</mi></munder><msub><mi>&#x3BB;</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow>
+        </math>
+        <p>In words: no small step helps one objective without hurting another. Passing the test is necessary but not enough on its own. With constraints, their gradients join the sum, and a technical condition on the constraints is needed. For convex problems with all <math><msub><mi>&#x3BB;</mi><mi>i</mi></msub></math> positive, passing does guarantee optimality.[@emmerich]</p>
+      </section>
+
+      <section class="flow" id="computing" tabindex="-1">
+        <h2>Computing it</h2>
+        <p class="takeaway">With two objectives, sort once and sweep once.</p>
+        <p>Comparing every pair works for any number of objectives, but the work grows with the square of the number of options. With two objectives there is a faster way:[@maxima]</p>
+        <ol>
+          <li>Sort the options by cost, breaking ties by time.</li>
+          <li>Walk down the list and remember the best time seen so far.</li>
+          <li>Keep an option only if its time is strictly better than that. Keep exact duplicates of a kept option too.</li>
+        </ol>
+        <p>The sort dominates the running time, about <math><mrow><mi>n</mi><mi>log</mi><mo>&#x2061;</mo><mi>n</mi></mrow></math> steps for <math><mi>n</mi></math> options. The "strictly" matters: allow ties and you can keep points that are only weakly optimal.</p>
+        <figure class="widget">
+          <pareto-sweep><p>Interactive (needs JavaScript): step through the sorted options and watch each one be kept or dropped.</p></pareto-sweep>
+          <figcaption>Step through the sweep.</figcaption>
+        </figure>
+        <h3>Peeling into layers</h3>
+        <p>Remove the frontier, then find the frontier of what remains, and repeat. This is <em>non-dominated sorting</em>. For our trip:</p>
+        <!-- model: layers -->
+        <h3>When you cannot list every option</h3>
+        <p>For huge search spaces, evolutionary algorithms approximate the front. <strong>NSGA-II</strong> keeps a population, ranks it by these layers, prefers points in less crowded parts of a layer, and carries the best parents and children forward.[@deb]</p>
+        <p>To score a result, the <a class="term" href="#g-hypervolume">hypervolume</a> measures the area (or volume) the found points dominate, up to a fixed reference point. Bigger is better. For our frontier with reference point (10, 10), it is <!-- model: hypervolume -->.[@emmerich]</p>
+      </section>
+
+      <section class="flow" id="many" tabindex="-1">
+        <h2>More objectives: almost nothing gets dominated</h2>
+        <p class="takeaway">Each extra objective gives every option one more way to escape being dominated.</p>
+        <p>To dominate you, a rival must be at least as good on <em>every</em> objective. That gets harder as the list grows. For two random options with independent scores, the chance that one dominates the other is <math><msup><mn>2</mn><mrow><mn>1</mn><mo>&#x2212;</mo><mi>d</mi></mrow></msup></math> with <math><mi>d</mi></math> objectives: a half for two, about 0.2% for ten.</p>
+        <div class="table-wrap" role="region" aria-label="Frontier size by number of objectives" tabindex="0"><!-- model: dimension-table --></div>
+        <p>These figures assume independent scores. Real objectives are often correlated, which changes the counts. A rule of thumb for large numbers of options, <math><mrow><msup><mrow><mo stretchy="false">(</mo><mi>ln</mi><mo>&#x2061;</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><mrow><mi>d</mi><mo>&#x2212;</mo><mn>1</mn></mrow></msup><mo>/</mo><mrow><mo stretchy="false">(</mo><mi>d</mi><mo>&#x2212;</mo><mn>1</mn><mo stretchy="false">)</mo><mo>!</mo></mrow></mrow></math>, is badly wrong when <math><mi>d</mi></math> is not small, so the table uses the exact recursion.[@hwang][@godfrey]</p>
+        <figure class="widget">
+          <pareto-dimensions><p>Interactive (needs JavaScript): change the number of options and objectives and see what share stays non-dominated.</p></pareto-dimensions>
+          <figcaption>Add objectives and watch the frontier swallow the set.</figcaption>
+        </figure>
+      </section>
+
+      <section class="flow" id="economics" tabindex="-1">
+        <h2>Economics: trading until no one can gain alone</h2>
+        <p class="takeaway">An allocation is Pareto efficient when nobody can be made better off without making someone else worse off.[@econlib]</p>
+        <p>A change that helps at least one person and hurts nobody is a <a class="term" href="#g-improvement">Pareto improvement</a>. Here the "objectives" are people's satisfactions, and each person wants theirs large.</p>
+        <p>The <em>Edgeworth box</em> shows two people sharing two goods. The box is as wide and tall as the total amounts. One person measures from the bottom left, the other from the top right, so every point is one complete split. Each person has <em>indifference curves</em>: splits they like equally.[@wiki-box]</p>
+        <p>Inside the box, an efficient split is one where the two curves through it just touch. If they cross, there is a lens-shaped area both prefer. The touching points form the <a class="term" href="#g-contract">contract curve</a>. Some books use that name only for the part both prefer to where they started. Along the box edges, efficient points need not be tangencies.[@wiki-box]</p>
+        <figure class="widget">
+          <pareto-edgeworth><p>Interactive (needs JavaScript): move a split inside the box and see whether a trade exists that helps someone and hurts no one.</p></pareto-edgeworth>
+          <figcaption>Move the split. A shaded lens means both could still gain.</figcaption>
+        </figure>
+        <h3>The two welfare theorems</h3>
+        <p><strong>First.</strong> With complete markets, price-taking, no externalities and people who can always be made a little happier, every competitive equilibrium is Pareto efficient. It says nothing about who ends up with what.[@wiki-welfare][@anderson]</p>
+        <p><strong>Second.</strong> With added convexity and further technical conditions, any efficient allocation can be supported by market prices after lump-sum redistribution. In practice such transfers are rarely available.[@wiki-welfare]</p>
+        <h3>Efficient is not the same as fair</h3>
+        <p>If two people both want more cake, giving one of them all of it is Pareto efficient: any change takes cake from that person. An efficient split is not automatically better than every inefficient one.</p>
+        <p class="quote">"A society can be Pareto Optimal and still be perfectly disgusting." Attributed to Amartya Sen, as recalled by Ravi Kanbur.[@kanbur]</p>
+        <p>Because almost any real policy leaves someone worse off, cost-benefit analysis often uses a looser test, Kaldor-Hicks: could the winners compensate the losers, whether or not they do?[@kaldor]</p>
+      </section>
+
+      <section class="flow" id="myths" tabindex="-1">
+        <h2>Common misconceptions</h2>
+        <p class="takeaway">"Optimal" here means "cannot be improved for free", not "best".</p>
+        <dl class="glossary">
+          <dt>"It is the 80/20 rule."</dt>
+          <dd>No. The Pareto <em>principle</em> is a rule of thumb that about 80% of effects come from 20% of causes. It shares Pareto's name and is only loosely related. A Pareto chart is not a Pareto frontier either.[@wiki-principle]</dd>
+          <dt>"Optimal means fair, or best."</dt>
+          <dd>It means no objective can improve without another getting worse. Very unequal outcomes can pass.[@wiki-eff]</dd>
+          <dt>"There is one Pareto optimum."</dt>
+          <dd>There is usually a whole set, sometimes infinitely large. Only when one option is best at everything does it shrink to that point.[@boyd]</dd>
+          <dt>"Everything on the edge of the plot is optimal."</dt>
+          <dd>Only the edge facing the better direction, and not all of it. Flat stretches can be merely weakly optimal.[@boyd][@mathworld]</dd>
+          <dt>"Sweeping the weights finds every option."</dt>
+          <dd>It misses unsupported points like C.[@boyd]</dd>
+          <dt>"Moving along the frontier is a Pareto improvement."</dt>
+          <dd>It is a trade-off: something gets better and something gets worse.</dd>
+          <dt>"A dominated option is always a bad choice."</dt>
+          <dd>Only for the objectives you listed. If you left out comfort, the "dominated" option may be the one you want.[@miettinen]</dd>
+          <dt>"The plot shows the designs."</dt>
+          <dd>It usually shows their scores. The designs live in decision space.[@miettinen]</dd>
+          <dt>"More objectives make the frontier more useful."</dt>
+          <dd>More objectives filter less, because more options become non-dominated.[@godfrey]</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="uses" tabindex="-1">
+        <h2>Where it is used</h2>
+        <p class="takeaway">Wherever two goals pull against each other, the frontier is the short list.</p>
+        <div class="card-grid wide">
+          <article class="card">
+            <h3>Database search</h3>
+            <p>The "skyline" query returns hotels that are not beaten on both price and distance to the beach. Its authors note that the result contains no hotel that is "nobody's favorite", for preferences over those listed measures.[@skyline]</p>
+          </article>
+          <article class="card">
+            <h3>Machine-learning models</h3>
+            <p>In the EfficientNet paper's table, EfficientNet-B0 reaches 77.1% top-1 accuracy with 0.39 billion operations; ResNet-50 is listed at 76.0% with 4.1 billion. On these two measures B0 dominates.[@effnet]</p>
+          </article>
+          <article class="card">
+            <h3>Cars</h3>
+            <p>In the 1974 Motor Trend data shipped with R, the Lotus Europa and Honda Civic both get 30.4 miles per gallon, but the Lotus covers a quarter mile in 16.90 seconds against 18.52. On economy and speed, the Lotus dominates.[@mtcars]</p>
+          </article>
+          <article class="card">
+            <h3>Investing</h3>
+            <p>Markowitz (1952) called a portfolio efficient if no other gives more expected return for no more variance, or less variance for no less return. Today's "efficient frontier" is a Pareto frontier.[@markowitz]</p>
+          </article>
+          <article class="card">
+            <h3>Biology</h3>
+            <p>Shoval and colleagues model body shapes as trade-offs between tasks: two tasks give a line segment, three a triangle. This rests on assumptions; later work finds the edges can curve.[@shoval][@shoval-follow]</p>
+          </article>
+          <article class="card">
+            <h3>Drug discovery</h3>
+            <p>A candidate molecule may need to be potent and also selective. A 2022 review argues that searching for the whole Pareto front is the most robust approach to such multi-objective design.[@fromer]</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="flow" id="history" tabindex="-1">
+        <h2>A short history</h2>
+        <p class="takeaway">The idea is older than its name, and Pareto did not name it after himself.</p>
+        <ol class="timeline" role="list">
+          <li><time datetime="1881">1881</time> Edgeworth's <cite>Mathematical Psychics</cite> introduces the contract curve.[@wiki-box]</li>
+          <li><time datetime="1893">1893</time> Vilfredo Pareto, trained as an engineer, succeeds Walras as professor of economics at Lausanne.[@wiki-pareto]</li>
+          <li><time datetime="1906">1906</time> Pareto's <cite>Manuale</cite> states a "maximum of ophelimity" (his word for economic satisfaction): a position where no small move can raise everyone's.[@ehrgott-hist]</li>
+          <li><time datetime="1950">1950</time> I. M. D. Little writes of a Pareto "optimum"; the label is usually traced to this.[@ehrgott-hist]</li>
+          <li><time datetime="1951">1951</time> Koopmans, and Kuhn and Tucker, study "efficient" points without citing Pareto. Arrow and Debreu prove the welfare theorems rigorously.[@ehrgott-hist][@wiki-welfare]</li>
+          <li><time datetime="1952">1952</time> Markowitz publishes "Portfolio Selection".[@markowitz]</li>
+          <li><time datetime="1975">1975</time> Kung, Luccio and Preparata give fast algorithms for finding all non-dominated points.[@emmerich]</li>
+          <li><time datetime="2001">2001</time> The skyline operator brings the idea to database queries.[@skyline]</li>
+          <li><time datetime="2002">2002</time> NSGA-II is published.[@deb]</li>
+        </ol>
+      </section>
+
+      <section class="flow" id="glossary" tabindex="-1">
+        <h2>Glossary</h2>
+        <dl class="glossary">
+          <dt id="g-objective" tabindex="-1">Objective</dt>
+          <dd>A quantity you want to make as small (or as large) as possible.</dd>
+          <dt id="g-dominance" tabindex="-1">Dominates</dt>
+          <dd>One option dominates another if it is no worse on every objective and better on at least one.</dd>
+          <dt id="g-efficient" tabindex="-1">Pareto optimal (efficient, non-dominated)</dt>
+          <dd>Not dominated by any available option.</dd>
+          <dt id="g-weak" tabindex="-1">Weakly Pareto optimal</dt>
+          <dd>No available option is strictly better on every objective at once.</dd>
+          <dt id="g-set" tabindex="-1">Pareto set</dt>
+          <dd>The optimal choices themselves, in decision space.</dd>
+          <dt id="g-front" tabindex="-1">Pareto front (frontier)</dt>
+          <dd>The scores of the optimal choices, in objective space.</dd>
+          <dt id="g-ideal" tabindex="-1">Ideal point</dt>
+          <dd>The best value of each objective, taken separately.</dd>
+          <dt id="g-nadir" tabindex="-1">Nadir point</dt>
+          <dd>The worst value of each objective among the Pareto optimal options.</dd>
+          <dt id="g-weighted" tabindex="-1">Weighted sum</dt>
+          <dd>Multiply each score by a weight, add them, and optimise the total.</dd>
+          <dt id="g-hull" tabindex="-1">Convex hull</dt>
+          <dd>The shape a tight rubber band makes around a set of points.</dd>
+          <dt id="g-epsilon" tabindex="-1">Epsilon-constraint method</dt>
+          <dd>Optimise one objective while capping the others.</dd>
+          <dt id="g-chebyshev" tabindex="-1">Chebyshev method</dt>
+          <dd>Make the largest weighted gap from a reference point as small as possible.</dd>
+          <dt id="g-hypervolume" tabindex="-1">Hypervolume</dt>
+          <dd>The area or volume dominated by a set of points, up to a reference point.</dd>
+          <dt id="g-improvement" tabindex="-1">Pareto improvement</dt>
+          <dd>A change that makes someone or something better off and nothing worse off.</dd>
+          <dt id="g-contract" tabindex="-1">Contract curve</dt>
+          <dd>In an Edgeworth box, the efficient splits.</dd>
+        </dl>
+      </section>
+
+      <section class="flow" id="sources" tabindex="-1">
+        <h2>Sources and further reading</h2>
+        <p>Start with the first two.</p>
+        <ol class="sources">
+          <li id="src-mathworld" tabindex="-1"><a href="https://mathworld.wolfram.com/ParetoOptimum.html">MathWorld: Pareto Optimum</a></li>
+          <li id="src-wiki-front" tabindex="-1"><a href="https://en.wikipedia.org/wiki/Pareto_front">Wikipedia: Pareto front</a></li>
+          <li id="src-emmerich" tabindex="-1"><a href="https://arxiv.org/pdf/2407.00359">Emmerich and Deutz, Multicriteria Optimization and Decision Making (lecture notes)</a></li>
+          <li id="src-boyd" tabindex="-1"><a href="https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf">Boyd and Vandenberghe, Convex Optimization, section 4.7</a></li>
+          <li id="src-ehrgott" tabindex="-1"><a href="https://www.lamsade.dauphine.fr/~projet_cost/ALGORITHMIC_DECISION_THEORY/pdf/Ehrgott/HanLecture1_ME.pdf">Ehrgott, Multiobjective Optimization, lecture 1</a></li>
+          <li id="src-konen" tabindex="-1"><a href="https://arxiv.org/pdf/2501.13842">Könen and Stiglmayr on supported and unsupported points</a></li>
+          <li id="src-miettinen" tabindex="-1"><a href="https://mcda-school18.tuc.gr/Slides/Miettinen2018.pdf">Miettinen, multiobjective optimization slides</a></li>
+          <li id="src-gebken" tabindex="-1"><a href="https://arxiv.org/pdf/1803.06864">Gebken, Peitz and Dellnitz, on the structure of Pareto critical sets</a></li>
+          <li id="src-maxima" tabindex="-1"><a href="https://en.wikipedia.org/wiki/Maxima_of_a_point_set">Wikipedia: Maxima of a point set</a></li>
+          <li id="src-deb" tabindex="-1"><a href="https://www.cse.unr.edu/~sushil/class/gas/papers/nsga2.pdf">Deb and colleagues, NSGA-II (2002)</a></li>
+          <li id="src-hwang" tabindex="-1"><a href="https://arxiv.org/pdf/1111.6224">Hwang and colleagues, on dominant skylines</a></li>
+          <li id="src-godfrey" tabindex="-1"><a href="https://www.vldb.org/conf/2005/papers/p229-godfrey.pdf">Godfrey and colleagues, maximal vector computation (VLDB 2005)</a></li>
+          <li id="src-econlib" tabindex="-1"><a href="https://www.econlib.org/library/Enc/bios/Pareto.html">Econlib: Vilfredo Pareto</a></li>
+          <li id="src-wiki-eff" tabindex="-1"><a href="https://en.wikipedia.org/wiki/Pareto_efficiency">Wikipedia: Pareto efficiency</a></li>
+          <li id="src-wiki-box" tabindex="-1"><a href="https://en.wikipedia.org/wiki/Edgeworth_box">Wikipedia: Edgeworth box</a></li>
+          <li id="src-wiki-welfare" tabindex="-1"><a href="https://en.wikipedia.org/wiki/Fundamental_theorems_of_welfare_economics">Wikipedia: Fundamental theorems of welfare economics</a></li>
+          <li id="src-anderson" tabindex="-1"><a href="https://eml.berkeley.edu/~anderson/Econ201B/201Lecture52010web.pdf">Anderson, Berkeley Econ 201B, lecture 5</a></li>
+          <li id="src-kanbur" tabindex="-1"><a href="https://ageconsearch.umn.edu/record/127065/files/Cornell_Dyson_wp0501.pdf">Kanbur, "Pareto's Revenge" (working paper)</a></li>
+          <li id="src-kaldor" tabindex="-1"><a href="https://en.wikipedia.org/wiki/Kaldor%E2%80%93Hicks_efficiency">Wikipedia: Kaldor–Hicks efficiency</a></li>
+          <li id="src-wiki-principle" tabindex="-1"><a href="https://en.wikipedia.org/wiki/Pareto_principle">Wikipedia: Pareto principle</a></li>
+          <li id="src-skyline" tabindex="-1"><a href="https://www.cs.ucr.edu/~ravi/CS236Papers/skyline-operator.pdf">Börzsönyi, Kossmann and Stocker, The Skyline Operator (2001)</a></li>
+          <li id="src-effnet" tabindex="-1"><a href="https://arxiv.org/pdf/1905.11946">Tan and Le, EfficientNet (2019)</a></li>
+          <li id="src-mtcars" tabindex="-1"><a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html">R documentation: the mtcars data</a></li>
+          <li id="src-markowitz" tabindex="-1"><a href="https://www.math.hkust.edu.hk/~maykwok/courses/ma362/07F/markowitz_JF.pdf">Markowitz, Portfolio Selection (1952)</a></li>
+          <li id="src-shoval" tabindex="-1"><a href="https://cris.huji.ac.il/en/publications/evolutionary-trade-offs-pareto-optimality-and-the-geometry-of-phe/">Shoval and colleagues, Science (2012)</a></li>
+          <li id="src-shoval-follow" tabindex="-1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3686184">Follow-up on curved trade-off edges</a></li>
+          <li id="src-fromer" tabindex="-1"><a href="https://arxiv.org/pdf/2210.07209">Fromer and Coley, computer-aided multi-objective molecular discovery</a></li>
+          <li id="src-wiki-pareto" tabindex="-1"><a href="https://en.wikipedia.org/wiki/Vilfredo_Pareto">Wikipedia: Vilfredo Pareto</a></li>
+          <li id="src-ehrgott-hist" tabindex="-1"><a href="https://ems.press/content/book-chapter-files/27384">Ehrgott, "Vilfredo Pareto and multi-objective optimization" (2012)</a></li>
+        </ol>
+        <div class="callout">
+          <p><strong>How this page was made.</strong> One small program, the <em>truth model</em>, computes every number about the trip, and tests check it. The isometric figures were made with the <a href="https://github.com/wheresryan22/anatomy">anatomy</a> skill, the video with <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>, and the page follows Google Chrome's <a href="https://github.com/GoogleChrome/modern-web-guidance">Modern Web Guidance</a>. It uses no frameworks and loads nothing from other sites.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Static page. No trackers, no external requests.</p>
+  </footer>
+</body>
+</html>

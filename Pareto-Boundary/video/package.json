@@ -1,0 +1,12 @@
+{
+  "name": "pareto-frontier-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "check": "npx --yes hyperframes@0.10.63 check",
+    "preview": "npx --yes hyperframes@0.10.63 preview",
+    "render": "npx --yes hyperframes@0.10.63 render --quality delivery --fps 30 --crf 22 -o ../assets/video/pareto-frontier.mp4"
+  },
+  "devDependencies": { "gsap": "3.15.0" }
+}

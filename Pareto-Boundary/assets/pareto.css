@@ -1,0 +1,17 @@
+/* Pareto frontier: concept-specific styles only. */
+@layer components {
+  :root { --measure: 40rem; }
+  pareto-dominance, pareto-sweep, pareto-weights, pareto-schaffer, pareto-dimensions, pareto-edgeworth { display: block; }
+  .js pareto-dominance, .js pareto-sweep, .js pareto-weights { --widget-size: 28rem; }
+  .js pareto-schaffer, .js pareto-edgeworth { --widget-size: 30rem; }
+  .js pareto-dimensions { --widget-size: 22rem; }
+
+  .verdict { font-weight: 700; }
+  .verdict-front { color: var(--good); }
+  .verdict-dent { color: var(--warn); }
+  .verdict-out { color: var(--bad); }
+  .verdict small { display: block; color: var(--text-muted); font-weight: 400; font-size: 0.85em; }
+
+  .numbers { inline-size: auto; min-inline-size: min(100%, 20rem); }
+  .quote { padding-inline-start: var(--space-4); border-inline-start: 4px solid var(--warn); }
+}

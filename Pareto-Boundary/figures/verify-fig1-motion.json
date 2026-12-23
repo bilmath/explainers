@@ -1,0 +1,3 @@
+[["wait",900],["slow",0.25],["sheet","Pareto-Boundary/figures/shots/tour.png",2600,9,null,0.6,null,3],["slow",1],
+["move",".iso-stage",0.62,0.42],["wait",1500],["shot","Pareto-Boundary/figures/shots/hover.png",null,1],
+["eval","document.querySelector('.iso-stage').getAttribute('aria-valuetext')"]]

@@ -1,0 +1,21 @@
+  reports/  research_notes/            research with sources
+          |
+          v
+  Pareto-Boundary/model/               truth model: pure functions, example data, tests
+          |
+          +-------------------+-------------------+
+          |                   |                   |
+          v                   v                   v
+  figures/*.mjs         assets/widgets/     video/generate.mjs
+  -> figures/dist/            |             -> assets/video/
+          |                   |                   |
+          +-------------------+-------------------+
+                              |
+                              v
+  src/page.html --> build.mjs --> index.html        (build.mjs also reads the model)
+                              |
+                              v
+  explainers.json, .claude/skills/, docs/ --> scripts/build-site.mjs --> _site/
+                                                                           |
+                                                                           v
+                                                                      GitHub Pages

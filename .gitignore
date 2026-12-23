@@ -1,0 +1,8 @@
+node_modules/
+_site/
+.cache/
+shots/
+**/shots/
+docs/CHECKPOINT.md
+*.log
+.DS_Store

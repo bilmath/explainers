@@ -1,0 +1,17 @@
+flowchart TB
+  test["node --test model/*.test.mjs"]
+  figs["node figures/figN-name.mjs (and --light)"]
+  vid["npm run generate, check, render (in video/)"]
+  build["node Pareto-Boundary/build.mjs"]
+  cat["node scripts/build-site.mjs"]
+  push["commit and push to main"]
+  ci["CI: npm ci, viewer bundle check, npm test, build _site/"]
+  deploy["deploy to GitHub Pages"]
+  test --> figs
+  test --> vid
+  figs --> build
+  vid --> build
+  build --> cat
+  cat --> push
+  push --> ci
+  ci --> deploy

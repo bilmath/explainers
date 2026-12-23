@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      const s = localStorage.getItem("color-scheme");
+      if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
+    } catch {}
+  </script>
+  <meta name="text-scale" content="scale">
+  <title>{{TITLE}} | Math explainers</title>
+  <meta name="description" content="TODO: one sentence that answers what {{TITLE}} is.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1d26" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="TODO">
+  <meta property="og:image" content="assets/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2v5h4v4h4v3h5' fill='none' stroke='%233445b4' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/explainer.css">
+  <link rel="stylesheet" href="assets/concept.css">
+  <script src="assets/explainer.js" defer></script>
+  <script type="module" src="assets/widgets/index.js"></script>
+</head>
+<body>
+  <a href="#content" class="skip-link visually-hidden">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="site-title" href="#content">{{TITLE}}</a>
+    <fieldset class="theme" hidden>
+      <legend class="visually-hidden">Colour theme</legend>
+      <label><input type="radio" name="theme" value="system"><span>System</span></label>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+  </header>
+
+  <div class="page">
+    <nav class="toc" aria-label="Contents">
+      <details open>
+        <summary>Contents<span class="toc-current"></span></summary>
+        <ol role="list">
+          <li><a href="#idea">The idea</a></li>
+          <li><a href="#glossary">Glossary and sources</a></li>
+        </ol>
+      </details>
+    </nav>
+
+    <main>
+      <div class="flow">
+        <h1 id="content" tabindex="-1">{{TITLE}}</h1>
+        <p class="lede">One-sentence answer to "what is it?"</p>
+      </div>
+
+      <section class="flow" id="idea" tabindex="-1">
+        <h2>The idea</h2>
+        <p class="takeaway">Lead with the takeaway.</p>
+        <p>Define each <a class="term" href="#g-term">term</a> the first time it appears.[@first]</p>
+        <!-- figure: fig1 -->
+      </section>
+
+      <section class="flow" id="glossary" tabindex="-1">
+        <h2>Glossary and sources</h2>
+        <dl class="glossary">
+          <dt id="g-term" tabindex="-1">Term</dt>
+          <dd>Plain definition.</dd>
+        </dl>
+        <h3>Sources</h3>
+        <ol class="sources">
+          <li id="src-first" tabindex="-1"><a href="https://mathworld.wolfram.com/">MathWorld</a></li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Built as a static page. No trackers, no external requests.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "site": {
+    "name": "bilmath explainers",
+    "tagline": "Math you can pick up and turn over: interactive explainers built from one tested model.",
+    "repo": "https://github.com/bilmath/explainers",
+    "pages": "https://bilmath.github.io/explainers/"
+  },
+  "explainers": [
+    {
+      "slug": "Pareto-Boundary",
+      "title": "The Pareto frontier",
+      "summary": "When you cannot have it all: which options are still worth having, and how to find them.",
+      "status": "published",
+      "topics": ["optimization", "economics", "algorithms"],
+      "level": "advanced high school to early graduate",
+      "model": "Pareto-Boundary/model/pareto.mjs",
+      "figures": ["fig1-corner-test", "fig2-straightedge", "fig3-fence"],
+      "widgets": ["pareto-dominance", "pareto-sweep", "pareto-weights", "pareto-schaffer", "pareto-dimensions", "pareto-edgeworth"],
+      "video": "Pareto-Boundary/assets/video/pareto-frontier.mp4",
+      "report": "reports/Pareto optimum and Pareto frontier.md"
+    }
+  ]
+}

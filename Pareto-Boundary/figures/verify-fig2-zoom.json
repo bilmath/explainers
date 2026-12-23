@@ -1,0 +1,8 @@
+[["wait",900],["eval","document.querySelector('[data-figure]').dispatchEvent(new CustomEvent('fig2:weight',{detail:0.5}));1"],["wait",2500],
+["shot","Pareto-Boundary/figures/shots/fig2-z-head.png",null,6,[95,210,100,70]],
+["shot","Pareto-Boundary/figures/shots/fig2-z-bush.png",null,6,[195,220,110,60]],
+["shot","Pareto-Boundary/figures/shots/fig2-z-end1.png",null,6,[260,122,50,40]],
+["shot","Pareto-Boundary/figures/shots/fig2-z-end2.png",null,6,[300,315,50,40]],
+["shot","Pareto-Boundary/figures/shots/fig2-z-pinD.png",null,8,[285,220,60,60]],
+["shot","Pareto-Boundary/figures/shots/fig2-z-pinC.png",null,8,[285,180,60,55]],
+["eval","document.querySelector('.iso-stage').getAttribute('aria-valuetext')"]]

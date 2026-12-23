@@ -1,0 +1,10 @@
+[["wait",900],
+["eval","(()=>{const r=document.querySelector('[data-figure]');window.W=v=>r.dispatchEvent(new CustomEvent('fig2:weight',{detail:v}));W(0);return 1})()"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w000.png",null,2],
+["eval","W(0.1)"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w010.png",null,2],
+["eval","W(3/14)"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w0214.png",null,2],
+["eval","W(0.3)"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w030.png",null,2],
+["eval","W(0.5)"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w050.png",null,2],
+["eval","W(7/13)"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w0538.png",null,2],
+["eval","W(0.6)"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w060.png",null,2],
+["eval","W(0.8)"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w080.png",null,2],
+["eval","W(1)"],["wait",2500],["shot","Pareto-Boundary/figures/shots/fig2-w100.png",null,2]]
